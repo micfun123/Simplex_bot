@@ -9,21 +9,21 @@ import logging
 logger = logging.getLogger("simplex.reactionroles")
 
 class ReactionRoles(commands.Cog):
-    """🛠️ Automatically assign roles or let users pick them with buttons!"""
+    """🛠️ Let users pick roles with buttons!"""
     
     def __init__(self, bot):
         self.bot = bot
         self.db_path = "databases/reactionroles.db"
 
     # Slash Command Group for Reaction Roles
-    rr = discord.SlashCommandGroup("reactionroles", "Manage automatic and button-based reaction roles")
+    rr = discord.SlashCommandGroup("reactionroles", "Manage button-based reaction roles")
 
     @rr.command(name="add", description="Add a role to the reaction roles list")
     @commands.has_permissions(manage_roles=True)
     @option("role", discord.Role, description="The role to add")
     @option("emoji", str, description="An emoji for this role (for the button menu)", default=None)
     async def add_role(self, ctx, role: discord.Role, emoji: str = None):
-        """Add a role that will be given on join or shown in the menu."""
+        """Add a role to the self-assign button menu."""
         if role.position >= ctx.guild.me.top_role.position:
             return await ctx.respond("❌ That role is above my highest role!", ephemeral=True)
 
@@ -40,7 +40,7 @@ class ReactionRoles(commands.Cog):
         embed.description = f"**{role.name}** has been added to the system."
         if emoji:
             embed.add_field(name="Emoji", value=emoji)
-        embed.set_footer(text="This role will be given on join and can be used in the /reactionroles send_menu.")
+        embed.set_footer(text="This role can be used in the /reactionroles send_menu. Use /autorole for join roles.")
         await ctx.respond(embed=embed)
 
     @rr.command(name="remove", description="Remove a role from the reaction roles list")
@@ -131,29 +131,6 @@ class ReactionRoles(commands.Cog):
         embed = discord.Embed(title="🎭 Role Selection", description=message, color=discord.Color.purple())
         await ctx.channel.send(embed=embed, view=view)
         await ctx.respond("✅ Reaction role menu sent!", ephemeral=True)
-
-    @commands.Cog.listener()
-    async def on_member_join(self, member):
-        """Automatically add roles to new members."""
-        if member.bot: return
-        
-        async with aiosqlite.connect(self.db_path) as db:
-            async with db.execute("SELECT role_id FROM reactionroles WHERE guild_id = ?", (member.guild.id,)) as cursor:
-                rows = await cursor.fetchall()
-        
-        if not rows: return
-        
-        roles_to_add = []
-        for (role_id,) in rows:
-            role = member.guild.get_role(role_id)
-            if role and role.position < member.guild.me.top_role.position:
-                roles_to_add.append(role)
-        
-        if roles_to_add:
-            try:
-                await member.add_roles(*roles_to_add, reason="Simplex Reaction Role System")
-            except Exception as e:
-                logger.error(f"Failed to add roles for {member.name}: {e}")
 
 def setup(bot):
     bot.add_cog(ReactionRoles(bot))
