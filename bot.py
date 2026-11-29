@@ -47,6 +47,7 @@ bot = commands.Bot(
     chunk_guilds_at_startup=False,
     allowed_mentions=discord.AllowedMentions(everyone=False),
 )
+bot.prefixes = prefixes  # shared with cogs that edit prefixes (privacy purge)
 
 class NewHelp(commands.MinimalHelpCommand):
     async def send_pages(self):
