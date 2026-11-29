@@ -15,7 +15,7 @@ The Bot only stores what a feature needs. Most features store **server settings*
 | Birthdays | Your user ID and birthday (day and month only, no year) | Only if you set it with `/birthday set`. Members of any server you share with the Bot can look it up with `/birthday find`, and it is announced in servers with birthday announcements on |
 | Bot blacklist | User IDs blocked from using the Bot | Only if we block an account for abuse |
 
-We also store server settings such as custom prefixes, welcome/goodbye messages, log channels, auto roles, reaction roles, RSS and Mastodon feeds, and question-of-the-day settings. We keep a count of how often each command is used, without recording who used it.
+We also store server settings such as custom prefixes, welcome/goodbye messages, log channels, auto roles, reaction roles, RSS and Mastodon feeds, and question-of-the-day settings.
 
 Some older data from retired features is still held. This includes usernames saved alongside leveling records by a previous version of the leveling system. It is covered by this policy and can be removed on request.
 
