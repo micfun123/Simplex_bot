@@ -50,7 +50,7 @@ class Events(commands.Cog):
             description=(
                 f"By adding or using Simplex you agree to its [Terms of Service and Privacy Policy]({TERMS_URL}).\n\n"
                 "Admins: please let your members know, for example by linking the terms in your rules channel. "
-                "Anyone can see or delete their data with `/privacy my_data` and `/privacy delete_my_data`.\n\n"
+                "To see or delete your data, ask in the support server.\n\n"
                 f"Use `/` or `.help` to see commands. Support: {SUPPORT_URL}"
             ),
             color=discord.Color.blue(),
