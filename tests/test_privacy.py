@@ -4,7 +4,7 @@ import os
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
@@ -99,3 +99,28 @@ def test_guild_still_present_is_never_purged(dbs):
     asyncio.run(cog.purge_loop.coro(cog))
     assert count("databases/leveling.db", "guild_config", f"WHERE guild_id = {GUILD}") == 1
     assert count(cog.db_path, "removed_guilds") == 0
+
+
+OWNER = 99
+
+
+def test_delete_button_only_works_for_the_owner_who_asked(dbs):
+    async def run():
+        view = privacy.ConfirmDelete(OWNER, USER)
+        assert not await view.interaction_check(MagicMock(user=SimpleNamespace(id=USER)))
+        assert await view.interaction_check(MagicMock(user=SimpleNamespace(id=OWNER)))
+        interaction = MagicMock()
+        interaction.response.edit_message = AsyncMock()
+        await view.confirm.callback(interaction)
+        return interaction
+
+    interaction = asyncio.run(run())
+    assert asyncio.run(privacy.export_user(USER)) == {}
+    assert "Deleted 3 records" in interaction.response.edit_message.await_args.kwargs["content"]
+
+
+def test_export_command_sends_to_dm_not_channel(dbs):
+    ctx = MagicMock(send=AsyncMock(), author=MagicMock(send=AsyncMock()))
+    asyncio.run(Privacy.export_user_data.callback(make_cog(), ctx, USER))
+    assert "file" in ctx.author.send.await_args.kwargs
+    assert "file" not in ctx.send.await_args.kwargs

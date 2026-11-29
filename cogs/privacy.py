@@ -10,7 +10,6 @@ from datetime import datetime, timedelta, timezone, time
 # Setup logging
 logger = logging.getLogger("simplex.privacy")
 
-POLICY_URL = "https://github.com/micfun123/Simplex_bot/blob/main/TOS.md"
 RETENTION_DAYS = 30
 
 # (database, table, user column) for every table holding per-user data
@@ -80,16 +79,20 @@ async def export_user(user_id):
 
 
 class ConfirmDelete(discord.ui.View):
-    def __init__(self, user_id):
+    def __init__(self, owner_id, user_id):
         super().__init__(timeout=60)
+        self.owner_id = owner_id
         self.user_id = user_id
 
-    @discord.ui.button(label="Delete my data", style=discord.ButtonStyle.danger)
+    async def interaction_check(self, interaction):
+        return interaction.user.id == self.owner_id
+
+    @discord.ui.button(label="Delete", style=discord.ButtonStyle.danger)
     async def confirm(self, button, interaction):
         removed = await delete_rows(USER_TABLES, self.user_id)
         logger.info(f"Deleted {removed} rows for user {self.user_id} on request")
         self.stop()
-        await interaction.response.edit_message(content=f"✅ Deleted your data ({removed} records).", view=None)
+        await interaction.response.edit_message(content=f"✅ Deleted {removed} records for `{self.user_id}`.", view=None)
 
     @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
     async def cancel(self, button, interaction):
@@ -98,7 +101,7 @@ class ConfirmDelete(discord.ui.View):
 
 
 class Privacy(commands.Cog):
-    """🔒 See or delete the data Simplex holds about you."""
+    """🔒 Handle data requests and clean up after servers remove the bot."""
 
     def __init__(self, bot):
         self.bot = bot
@@ -108,26 +111,29 @@ class Privacy(commands.Cog):
     def cog_unload(self):
         self.purge_loop.cancel()
 
-    privacy = discord.SlashCommandGroup("privacy", "See or delete the data Simplex holds about you")
+    # --- Data requests (bot owner only; users ask through support) ---
 
-    @privacy.command(name="policy", description="Read Simplex's privacy policy and terms")
-    async def policy(self, ctx):
-        await ctx.respond(f"📄 Privacy policy and terms of service: {POLICY_URL}", ephemeral=True)
-
-    @privacy.command(name="my_data", description="Download the data Simplex holds about you")
-    async def my_data(self, ctx):
-        data = await export_user(ctx.author.id)
+    @commands.command(name="exportuserdata", help="DM yourself the data held about a user")
+    @commands.is_owner()
+    async def export_user_data(self, ctx, user_id: int):
+        data = await export_user(user_id)
         if not data:
-            return await ctx.respond("Simplex holds no personal data about you.", ephemeral=True)
-        file = discord.File(io.BytesIO(json.dumps(data, indent=2).encode()), filename="simplex-my-data.json")
-        await ctx.respond("Here is the data Simplex holds about you:", file=file, ephemeral=True)
+            return await ctx.send(f"No personal data held for `{user_id}`.")
+        file = discord.File(io.BytesIO(json.dumps(data, indent=2).encode()), filename=f"simplex-data-{user_id}.json")
+        # DM so the export never lands in a shared channel
+        await ctx.author.send(f"Data held for `{user_id}`:", file=file)
+        await ctx.send("📬 Sent to your DMs.")
 
-    @privacy.command(name="delete_my_data", description="Delete your XP, counting stats and birthday from every server")
-    async def delete_my_data(self, ctx):
-        await ctx.respond(
-            "⚠️ This permanently deletes your XP, levels, counting stats and birthday in **every** server. It can't be undone.",
-            view=ConfirmDelete(ctx.author.id),
-            ephemeral=True,
+    @commands.command(name="deleteuserdata", help="Delete a user's XP, counting stats and birthday everywhere")
+    @commands.is_owner()
+    async def delete_user_data(self, ctx, user_id: int):
+        data = await export_user(user_id)
+        if not data:
+            return await ctx.send(f"No personal data held for `{user_id}`.")
+        records = sum(len(rows) for rows in data.values())
+        await ctx.send(
+            f"⚠️ Delete {records} records for `{user_id}` in every server? This can't be undone.",
+            view=ConfirmDelete(ctx.author.id, user_id),
         )
 
     # --- Server data cleanup after removal ---
