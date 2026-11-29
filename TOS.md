@@ -47,7 +47,10 @@ We process this data under our **legitimate interest** in providing the features
 
 ## How long we keep it
 
-Data is kept while it is needed for the feature, and until you or your server's admins ask us to remove it. Data is **not** deleted automatically when you leave a server or when the Bot is removed from a server. If you want it removed, ask us (see below).
+- **Your data** is kept until you delete it with `/privacy delete_my_data` or ask us to remove it.
+- **When you leave a server**, your XP there is deleted if that server's admins turned on `/leveling wipe_toggle`. Otherwise it is kept in case you come back.
+- **When the Bot is removed from a server**, that server's settings and member data are deleted automatically **30 days** later, unless the Bot is added back first.
+- **Blacklisted user IDs** are kept for as long as the block is needed to prevent abuse.
 
 ## Security
 
@@ -63,7 +66,12 @@ Under UK GDPR you can ask us to:
 - stop or restrict processing it, or
 - object to processing it.
 
-To make a request, open a ticket in the [support server](https://discord.gg/d2gjWqFsTP) or email `Simplexbot@protonmail.com`. Include your Discord user ID. We will respond within 30 days.
+You can do most of this yourself:
+
+- `/privacy my_data` sends you a copy of the data the Bot holds about you.
+- `/privacy delete_my_data` deletes it from every server.
+
+For anything else, open a ticket in the [support server](https://discord.gg/d2gjWqFsTP) or email `Simplexbot@protonmail.com`, and include your Discord user ID. We may ask you to prove the account is yours, and only a server's owner can ask us to delete that server's data. We will respond within 30 days.
 
 If you are unhappy with how we handle your data, you can complain to the UK [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/).
 
@@ -79,47 +87,66 @@ We will update this policy when the Bot's features change. The date at the top s
 
 Questions about this policy: `Simplexbot@protonmail.com` or the [support server](https://discord.gg/d2gjWqFsTP).
 
-# Simplex Bot - Terms of Service
+# Terms of Service
 
-These Terms of Service ("Terms") govern the use of the Simplex bot ("the Bot") provided by Simplex development team and Michael Parker ("we," "us," or "our") on the Discord platform. By using the Bot, you agree to comply with these Terms. If you do not agree with any part of these Terms, you may not use the Bot.
+These Terms of Service ("Terms") cover your use of the Simplex Discord bot ("the Bot"), run by Michael Parker ("we", "us"). Simplex is not made by, affiliated with or endorsed by Discord Inc.
 
-## 1. Use of the Bot:
+Last Updated: 29/11/2026
 
-- The Bot is designed to assist with administrative tasks within Discord servers where it is added. It provides functionalities such as moderation, management, and other administrative tasks.
+## 1. Accepting these Terms
 
-## 2. Compliance with Discord's Terms of Service:
+By adding the Bot to a server, or by using any of its commands or features, you agree to these Terms and to the Privacy Policy above. If you don't agree, don't use the Bot. If you are a server admin, remove the Bot from your server.
 
-- You acknowledge and agree to comply with Discord's Terms of Service and Community Guidelines. The Bot operates within the Discord platform, and as such, users of the Bot must adhere to Discord's rules and policies.
+If you add the Bot to a server, you confirm you have permission to do so, and you are responsible for making these Terms available to your members, for example by linking them in a rules or info channel.
 
-## 3. Limitation of Liability:
+## 2. Who can use the Bot
 
-- The Bot is provided "as is" and we make no warranties or guarantees of its performance or reliability. We shall not be held responsible for any damages, losses, or issues arising from the use or inability to use the Bot.
+You must meet Discord's minimum age (13, or older where your country requires it) and follow [Discord's Terms of Service](https://discord.com/terms) and [Community Guidelines](https://discord.com/guidelines).
 
-## 4. User Responsibilities:
+## 3. What the Bot does
 
-- You are solely responsible for the use of the Bot within your Discord server. This includes, but is not limited to, managing permissions, configuring settings, and overseeing the actions performed by the Bot.
+The Bot provides moderation, server management, leveling, welcome messages, logging and other community features. It is free. Donations are voluntary, and they don't buy any extra rights, features or guarantees.
 
-## 5. Prohibited Activities:
+## 4. Server admins' responsibilities
 
-- You agree not to use the Bot for any unlawful, malicious, or unauthorized purposes. This includes, but is not limited to, spamming, harassment, distribution of malicious content, or any activity that violates Discord's Terms of Service.
+Server admins are responsible for how the Bot is set up and used in their server. This includes:
 
-## 6. Modification or Termination:
+- the permissions they give it,
+- the messages, feeds and content they configure (such as welcome messages, RSS and Mastodon feeds), and
+- features that post about members, such as logging edited and deleted messages, birthday announcements and leaderboards. Admins should tell their members when these are turned on.
 
-- We reserve the right to modify, suspend, or terminate the Bot's services at any time for any reason without prior notice. We also reserve the right to terminate access to the Bot for any user who violates these Terms or engages in inappropriate conduct.
+## 5. Things you must not do
 
-## 7. Updates and Changes:
+Don't use the Bot to:
 
-- We may update or modify these Terms at any time, and the continued use of the Bot after any changes constitute acceptance of those changes. It is your responsibility to review these Terms periodically.
+- break the law or Discord's rules,
+- spam, harass, threaten or mass-mention people,
+- share malicious, illegal or age-restricted content,
+- abuse, overload or try to break the Bot, or get around a block, or
+- collect other people's data without their consent.
 
-## 8. Governing Law:
+## 6. Blocking and ending access
 
-- These Terms shall be governed by and construed in accordance with the laws of England and Wales, without regard to its conflict of law principles.
+We can block any user or server that breaks these Terms, or that we reasonably believe is abusing the Bot, with or without warning. We can also change, pause or shut down the Bot, or any feature, at any time.
 
-## 9. Contact Information:
+## 7. No guarantees
 
-- For questions or concerns regarding these Terms or the use of the Bot, please contact us at `Simplexbot@protonmail.com`.
+The Bot is provided "as is" and "as available". We don't promise it will always work, be error-free, or keep any particular feature. Back up anything important yourself, because settings, levels and other data can be lost.
 
-By using the Simplex Bot, you agree to these Terms. If you do not agree to these Terms, please refrain from using the Bot.
+## 8. Limitation of liability
 
-Last Updated: 27/12/2023
+To the extent the law allows, we are not liable for any loss or damage caused by using or being unable to use the Bot, including lost data, lost profits or indirect loss. That includes anything other users do with it. Because the Bot is free, if we are found liable anyway, our total liability is limited to £10.
 
+Nothing in these Terms limits liability that cannot be limited by law, such as liability for death or personal injury caused by negligence, or for fraud. Nothing affects your statutory rights as a consumer.
+
+## 9. Changes to these Terms
+
+We may update these Terms. For significant changes we will give at least 7 days' notice in the [support server](https://discord.gg/d2gjWqFsTP). Using the Bot after a change takes effect means you accept the new Terms. If you don't, stop using the Bot or remove it from your server.
+
+## 10. Governing law
+
+These Terms are governed by the laws of England and Wales. If you live elsewhere in the UK or in another country, you keep any protections your local law gives you.
+
+## 11. Contact
+
+Questions about these Terms: `Simplexbot@protonmail.com` or the [support server](https://discord.gg/d2gjWqFsTP).
