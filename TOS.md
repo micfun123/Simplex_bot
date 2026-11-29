@@ -1,68 +1,147 @@
 # Privacy Policy
 
-The use of this application ("Bot") in a server requires the collection of some specific user data ("Data"). The Data collected includes, but is not limited to Discord user ID values. Use of the Bot is considered an agreement to the terms of this Policy. 
+This policy explains what data the Simplex Discord bot ("the Bot") collects, why, where it is kept and how to get it removed. The Bot is run by Michael Parker ("we", "us"), who is the data controller.
 
-## Access to Data
+Last Updated: 29/11/2026
 
-Access to Data is only permitted to Bot's developers, and only in the scope required for the development, testing, and implementation of features for Bot. Data is not sold, provided to, or shared with any third party, except where required by law or a Terms of Service agreement. You can view the data upon request from `@micfun123`.
+## What we collect
 
-## Storage of Data
+The Bot only stores what a feature needs. Most features store **server settings** (server, channel and role IDs, and messages that server admins write). The features below also store data about **individual users**:
 
-Data is stored in a SQL and Json database. The database is secured to prevent external access, however no guarantee is provided and the Bot owners assume no liability for the unintentional or malicious breach of Data. In the event of an unauthorised Data access, users will be notified through the Discord client application. The developer team takes no responsibility for this data being lost or stolen.
+| Feature | What is stored | When |
+|---|---|---|
+| Leveling | Your user ID, server ID, XP and level | When you send messages in a server with leveling on |
+| Counting | Your user ID, server ID, successful and failed counts | When you take part in a counting channel |
+| Birthdays | Your user ID and birthday (day and month only, no year) | Only if you set it with `/birthday set`. Members of any server you share with the Bot can look it up with `/birthday find`, and it is announced in servers with birthday announcements on |
+| Bot blacklist | User IDs blocked from using the Bot | Only if we block an account for abuse |
 
-## User Rights
+We also store server settings such as custom prefixes, welcome/goodbye messages, log channels, auto roles, reaction roles, RSS and Mastodon feeds, and question-of-the-day settings.
 
-At any time, you have the right to request to view the Data pertaining to your Discord account by making a ticket and speaking to the development team. You have the right to request the removal of relevant Data. You may submit a request through the official discord server. (You agree that this action can take up to 30 days to be completed.) 
+Some older data from retired features is still held. This includes usernames saved alongside leveling records by a previous version of the leveling system. It is covered by this policy and can be removed on request.
 
-## Underage Users
+## What we process but do not store
 
-The use of the Bot is not permitted for minors under the age of 13, or under the age of legal consent for their country. This is in compliance with the [Discord Terms of Service](https://discord.com/terms). No information will be knowingly stored from an underage user. If it is found out that a user is underage we will take all necessary action to delete the stored data.
+- **Message content.** The Bot reads messages to respond to commands, run counting channels and award XP. Message text is not saved to our databases.
+- **Server logs.** If a server's admins turn on logging, the Bot posts edited and deleted messages and member changes (such as roles and nicknames) in a channel chosen by those admins. Those posts live in that server's Discord channel, under that server's control, not in our databases. Admins can exclude specific users or roles from logging.
+- **Avatars and names.** These are used to draw welcome/goodbye cards and image filters. The images are made on the fly and not kept.
+- **Direct messages to the Bot.** If you DM the Bot, your message, username, user ID and any attachments are forwarded to a private channel that only the developers can see, so we can reply to support requests. Don't DM the Bot anything you don't want the developers to read.
 
-## Questions
+Like most software, the Bot writes operational logs (for example error messages that may include a username or server ID). These are not saved to a file, are used only for fixing problems, and are lost when the Bot restarts.
 
-If you have any questions or are concerned about what data might be being stored from your account, contact `@micfun123`. For more information check the [Discord Terms Of Service](https://discord.com/terms).
+## Third parties
 
-# Simplex Bot - Terms of Service
+We do not sell or share your data. The Bot sends limited data to these services to make features work:
 
-These Terms of Service ("Terms") govern the use of the Simplex bot ("the Bot") provided by Simplex development team and Michael Parker ("we," "us," or "our") on the Discord platform. By using the Bot, you agree to comply with these Terms. If you do not agree with any part of these Terms, you may not use the Bot.
+- **Discord**: the platform the Bot runs on. See the [Discord Privacy Policy](https://discord.com/privacy).
+- **Hetzner Online GmbH (Germany)**: hosts the server and databases.
+- **top.gg**: receives your user ID to check whether you have voted, when you set a birthday.
+- **some-random-api.com**: receives the link to an avatar when someone uses `/filter`.
+- **RSS feeds and Mastodon instances** that server admins set up: the Bot fetches public posts from them. No user data is sent.
+- **the-trivia-api.com**: question of the day questions are fetched from here. No user data is sent.
 
-## 1. Use of the Bot:
+We may disclose data if required by law.
 
-- The Bot is designed to assist with administrative tasks within Discord servers where it is added. It provides functionalities such as moderation, management, and other administrative tasks.
+## Why we use it (legal basis)
 
-## 2. Compliance with Discord's Terms of Service:
+We process this data under our **legitimate interest** in providing the features that you or your server's admins turned on. For birthdays, you provide the data yourself by choosing to set it.
 
-- You acknowledge and agree to comply with Discord's Terms of Service and Community Guidelines. The Bot operates within the Discord platform, and as such, users of the Bot must adhere to Discord's rules and policies.
+## How long we keep it
 
-## 3. Limitation of Liability:
+- **Your data** is kept until you ask us to remove it.
+- **When you leave a server**, your XP there is deleted if that server's admins turned on `/leveling wipe_toggle`. Otherwise it is kept in case you come back.
+- **When the Bot is removed from a server**, that server's settings and member data are deleted automatically **30 days** later, unless the Bot is added back first.
+- **Blacklisted user IDs** are kept for as long as the block is needed to prevent abuse.
 
-- The Bot is provided "as is" and we make no warranties or guarantees of its performance or reliability. We shall not be held responsible for any damages, losses, or issues arising from the use or inability to use the Bot.
+## Security
 
-## 4. User Responsibilities:
+Data is stored in SQLite databases and JSON files on a server that only the developers can access. We take reasonable steps to protect it, but no system is completely secure. If a breach affects your data, we will tell affected users and server owners through Discord, and the UK ICO where the law requires it.
 
-- You are solely responsible for the use of the Bot within your Discord server. This includes, but is not limited to, managing permissions, configuring settings, and overseeing the actions performed by the Bot.
+## Your rights
 
-## 5. Prohibited Activities:
+Under UK GDPR you can ask us to:
 
-- You agree not to use the Bot for any unlawful, malicious, or unauthorized purposes. This includes, but is not limited to, spamming, harassment, distribution of malicious content, or any activity that violates Discord's Terms of Service.
+- give you a copy of the data we hold about you,
+- correct it,
+- delete it,
+- stop or restrict processing it, or
+- object to processing it.
 
-## 6. Modification or Termination:
+To make a request, open a ticket in the [support server](https://discord.gg/d2gjWqFsTP) or email `Simplexbot@protonmail.com`, and include your Discord user ID. We may ask you to prove the account is yours, and only a server's owner can ask us to delete that server's data. We will respond within 30 days.
 
-- We reserve the right to modify, suspend, or terminate the Bot's services at any time for any reason without prior notice. We also reserve the right to terminate access to the Bot for any user who violates these Terms or engages in inappropriate conduct.
+If you are unhappy with how we handle your data, you can complain to the UK [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/).
 
-## 7. Updates and Changes:
+## Children
 
-- We may update or modify these Terms at any time, and the continued use of the Bot after any changes constitute acceptance of those changes. It is your responsibility to review these Terms periodically.
+You must meet Discord's minimum age (13, or older where your country requires it) to use the Bot. We do not knowingly store data from anyone below that age, and will delete it if we find out.
 
-## 8. Governing Law:
+## Changes
 
-- These Terms shall be governed by and construed in accordance with the laws of England and Wales, without regard to its conflict of law principles.
+We will update this policy when the Bot's features change. The date at the top shows the last update. Continued use of the Bot after a change means you accept the updated policy.
 
-## 9. Contact Information:
+## Contact
 
-- For questions or concerns regarding these Terms or the use of the Bot, please contact us at `Simplexbot@protonmail.com`.
+Questions about this policy: `Simplexbot@protonmail.com` or the [support server](https://discord.gg/d2gjWqFsTP).
 
-By using the Simplex Bot, you agree to these Terms. If you do not agree to these Terms, please refrain from using the Bot.
+# Terms of Service
 
-Last Updated: 27/12/2023
+These Terms of Service ("Terms") cover your use of the Simplex Discord bot ("the Bot"), run by Michael Parker ("we", "us"). Simplex is not made by, affiliated with or endorsed by Discord Inc.
 
+Last Updated: 29/11/2026
+
+## 1. Accepting these Terms
+
+By adding the Bot to a server, or by using any of its commands or features, you agree to these Terms and to the Privacy Policy above. If you don't agree, don't use the Bot. If you are a server admin, remove the Bot from your server.
+
+If you add the Bot to a server, you confirm you have permission to do so, and you are responsible for making these Terms available to your members, for example by linking them in a rules or info channel.
+
+## 2. Who can use the Bot
+
+You must meet Discord's minimum age (13, or older where your country requires it) and follow [Discord's Terms of Service](https://discord.com/terms) and [Community Guidelines](https://discord.com/guidelines).
+
+## 3. What the Bot does
+
+The Bot provides moderation, server management, leveling, welcome messages, logging and other community features. It is free. Donations are voluntary, and they don't buy any extra rights, features or guarantees.
+
+## 4. Server admins' responsibilities
+
+Server admins are responsible for how the Bot is set up and used in their server. This includes:
+
+- the permissions they give it,
+- the messages, feeds and content they configure (such as welcome messages, RSS and Mastodon feeds), and
+- features that post about members, such as logging edited and deleted messages, birthday announcements and leaderboards. Admins should tell their members when these are turned on.
+
+## 5. Things you must not do
+
+Don't use the Bot to:
+
+- break the law or Discord's rules,
+- spam, harass, threaten or mass-mention people,
+- share malicious, illegal or age-restricted content,
+- abuse, overload or try to break the Bot, or get around a block, or
+- collect other people's data without their consent.
+
+## 6. Blocking and ending access
+
+We can block any user or server that breaks these Terms, or that we reasonably believe is abusing the Bot, with or without warning. We can also change, pause or shut down the Bot, or any feature, at any time.
+
+## 7. No guarantees
+
+The Bot is provided "as is" and "as available". We don't promise it will always work, be error-free, or keep any particular feature. Back up anything important yourself, because settings, levels and other data can be lost.
+
+## 8. Limitation of liability
+
+To the extent the law allows, we are not liable for any loss or damage caused by using or being unable to use the Bot, including lost data, lost profits or indirect loss. That includes anything other users do with it. Because the Bot is free, if we are found liable anyway, our total liability is limited to £10.
+
+Nothing in these Terms limits liability that cannot be limited by law, such as liability for death or personal injury caused by negligence, or for fraud. Nothing affects your statutory rights as a consumer.
+
+## 9. Changes to these Terms
+
+We may update these Terms. For significant changes we will give at least 7 days' notice in the [support server](https://discord.gg/d2gjWqFsTP). Using the Bot after a change takes effect means you accept the new Terms. If you don't, stop using the Bot or remove it from your server.
+
+## 10. Governing law
+
+These Terms are governed by the laws of England and Wales. If you live elsewhere in the UK or in another country, you keep any protections your local law gives you.
+
+## 11. Contact
+
+Questions about these Terms: `Simplexbot@protonmail.com` or the [support server](https://discord.gg/d2gjWqFsTP).
