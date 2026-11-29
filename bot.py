@@ -54,7 +54,7 @@ class NewHelp(commands.MinimalHelpCommand):
         # Send the help message and schedule deletion
         for page in self.paginator.pages:
             embed = discord.Embed(description=page, color=discord.Color.blue())
-            embed.set_footer(text="Thank you for using Simplex!")
+            embed.set_footer(text="Thank you for using Simplex! By using it you agree to its terms: /privacy policy")
             help_message = await destination.send(embed=embed)
 
             # Schedule deletion after 5 minutes (300 seconds)
