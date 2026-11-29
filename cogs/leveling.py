@@ -124,6 +124,15 @@ class Leveling(commands.Cog):
             return leveled_up
 
     @commands.Cog.listener()
+    async def on_member_remove(self, member):
+        """Delete a leaving member's XP when the server has wipe on leave enabled."""
+        settings = await self.get_guild_settings(member.guild.id)
+        if not settings["wipe"]: return
+        async with aiosqlite.connect(self.db_path) as db:
+            await db.execute("DELETE FROM user_levels WHERE guild_id = ? AND user_id = ?", (member.guild.id, member.id))
+            await db.commit()
+
+    @commands.Cog.listener()
     async def on_message(self, message):
         if not message.guild or message.author.bot: return
         settings = await self.get_guild_settings(message.guild.id)
