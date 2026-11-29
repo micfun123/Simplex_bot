@@ -12,6 +12,7 @@ class Logging(commands.Cog):
         self.bot = bot
         self.db_path = "databases/log.db"
         self._cache = {} # guild_id: {channel_id: int, log_bots: bool}
+        self._ignore_cache = {} # guild_id: {"users": set[int], "roles": set[int]}
 
     async def get_config(self, guild_id: int):
         if guild_id in self._cache:
@@ -28,6 +29,29 @@ class Logging(commands.Cog):
         if config:
             self._cache[guild_id] = config
         return config
+
+    async def get_ignored(self, guild_id: int):
+        if guild_id in self._ignore_cache:
+            return self._ignore_cache[guild_id]
+
+        ignored = {"users": set(), "roles": set()}
+        async with aiosqlite.connect(self.db_path) as db:
+            await db.execute(
+                "CREATE TABLE IF NOT EXISTS log_ignore (GuildID INTEGER, TargetID INTEGER, IsRole INTEGER, PRIMARY KEY (GuildID, TargetID))"
+            )
+            async with db.execute("SELECT TargetID, IsRole FROM log_ignore WHERE GuildID = ?", (guild_id,)) as cursor:
+                async for target_id, is_role in cursor:
+                    ignored["roles" if is_role else "users"].add(target_id)
+
+        self._ignore_cache[guild_id] = ignored
+        return ignored
+
+    async def is_ignored(self, guild_id: int, user):
+        ignored = await self.get_ignored(guild_id)
+        if user.id in ignored["users"]:
+            return True
+        # Message authors can be a plain User (no roles) if the member isn't cached
+        return any(role.id in ignored["roles"] for role in getattr(user, "roles", []))
 
     # --- Slash Command Group ---
     
@@ -63,13 +87,63 @@ class Logging(commands.Cog):
         status = "now" if new_val else "no longer"
         await ctx.respond(f"✅ Bot actions **{status}** being logged.")
 
+    @logs.command(name="ignore", description="Stop logging messages and member updates for a user, bot or role")
+    @commands.has_permissions(administrator=True)
+    @option("target", discord.abc.Mentionable, description="The user, bot or role to ignore")
+    async def ignore(self, ctx, target: discord.abc.Mentionable):
+        is_role = isinstance(target, discord.Role)
+        if is_role and target.is_default():
+            return await ctx.respond("❌ Ignoring @everyone would turn off logging. Use a more specific role.", ephemeral=True)
+
+        await self.get_ignored(ctx.guild.id)  # ensures the table exists
+        async with aiosqlite.connect(self.db_path) as db:
+            await db.execute(
+                "INSERT OR IGNORE INTO log_ignore (GuildID, TargetID, IsRole) VALUES (?, ?, ?)",
+                (ctx.guild.id, target.id, int(is_role)),
+            )
+            await db.commit()
+
+        self._ignore_cache.pop(ctx.guild.id, None)
+        await ctx.respond(f"✅ {target.mention} will no longer be logged.", allowed_mentions=discord.AllowedMentions.none())
+
+    @logs.command(name="unignore", description="Resume logging for a user, bot or role")
+    @commands.has_permissions(administrator=True)
+    @option("target", discord.abc.Mentionable, description="The user, bot or role to log again")
+    async def unignore(self, ctx, target: discord.abc.Mentionable):
+        await self.get_ignored(ctx.guild.id)  # ensures the table exists
+        async with aiosqlite.connect(self.db_path) as db:
+            cursor = await db.execute(
+                "DELETE FROM log_ignore WHERE GuildID = ? AND TargetID = ?", (ctx.guild.id, target.id)
+            )
+            await db.commit()
+
+        if cursor.rowcount == 0:
+            return await ctx.respond(f"❌ {target.mention} isn't being ignored.", ephemeral=True, allowed_mentions=discord.AllowedMentions.none())
+
+        self._ignore_cache.pop(ctx.guild.id, None)
+        await ctx.respond(f"✅ {target.mention} will be logged again.", allowed_mentions=discord.AllowedMentions.none())
+
+    @logs.command(name="ignored", description="List users, bots and roles that aren't logged")
+    @commands.has_permissions(administrator=True)
+    async def ignored_list(self, ctx):
+        ignored = await self.get_ignored(ctx.guild.id)
+        if not ignored["users"] and not ignored["roles"]:
+            return await ctx.respond("Nothing is being ignored.", ephemeral=True)
+
+        embed = discord.Embed(title="🙈 Ignored by Logging", color=discord.Color.blurple())
+        if ignored["users"]:
+            embed.add_field(name="Users & Bots", value="\n".join(f"<@{i}>" for i in ignored["users"]), inline=False)
+        if ignored["roles"]:
+            embed.add_field(name="Roles", value="\n".join(f"<@&{i}>" for i in ignored["roles"]), inline=False)
+        await ctx.respond(embed=embed, ephemeral=True)
+
     # --- Event Listeners ---
 
     @commands.Cog.listener()
     async def on_message_delete(self, message):
         if message.author.bot or not message.guild: return
         config = await self.get_config(message.guild.id)
-        if not config: return
+        if not config or await self.is_ignored(message.guild.id, message.author): return
         
         channel = message.guild.get_channel(config["channel"])
         if not channel: return
@@ -90,7 +164,7 @@ class Logging(commands.Cog):
     async def on_message_edit(self, before, after):
         if after.author.bot or not after.guild or before.content == after.content: return
         config = await self.get_config(after.guild.id)
-        if not config: return
+        if not config or await self.is_ignored(after.guild.id, after.author): return
 
         channel = after.guild.get_channel(config["channel"])
         if not channel: return
@@ -110,6 +184,8 @@ class Logging(commands.Cog):
     async def on_member_update(self, before, after):
         config = await self.get_config(before.guild.id)
         if not config or (before.bot and not config["bots"]): return
+        # Check both states so adding/removing an ignored role isn't logged either way
+        if await self.is_ignored(before.guild.id, before) or await self.is_ignored(after.guild.id, after): return
         
         channel = before.guild.get_channel(config["channel"])
         if not channel: return
