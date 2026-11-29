@@ -47,7 +47,7 @@ We process this data under our **legitimate interest** in providing the features
 
 ## How long we keep it
 
-- **Your data** is kept until you delete it with `/privacy delete_my_data` or ask us to remove it.
+- **Your data** is kept until you ask us to remove it.
 - **When you leave a server**, your XP there is deleted if that server's admins turned on `/leveling wipe_toggle`. Otherwise it is kept in case you come back.
 - **When the Bot is removed from a server**, that server's settings and member data are deleted automatically **30 days** later, unless the Bot is added back first.
 - **Blacklisted user IDs** are kept for as long as the block is needed to prevent abuse.
@@ -66,12 +66,7 @@ Under UK GDPR you can ask us to:
 - stop or restrict processing it, or
 - object to processing it.
 
-You can do most of this yourself:
-
-- `/privacy my_data` sends you a copy of the data the Bot holds about you.
-- `/privacy delete_my_data` deletes it from every server.
-
-For anything else, open a ticket in the [support server](https://discord.gg/d2gjWqFsTP) or email `Simplexbot@protonmail.com`, and include your Discord user ID. We may ask you to prove the account is yours, and only a server's owner can ask us to delete that server's data. We will respond within 30 days.
+To make a request, open a ticket in the [support server](https://discord.gg/d2gjWqFsTP) or email `Simplexbot@protonmail.com`, and include your Discord user ID. We may ask you to prove the account is yours, and only a server's owner can ask us to delete that server's data. We will respond within 30 days.
 
 If you are unhappy with how we handle your data, you can complain to the UK [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/).
 
